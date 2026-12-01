@@ -2,6 +2,20 @@
 
 A browser demo for searching and comparing fictional companies. All names, prices, percentage changes and price histories are invented and are not market data. The values do not update.
 
+## Screenshots
+
+Search:
+
+![Search results for a fictional company](screenshots/search.png)
+
+Company profile and sample history:
+
+![Fictional company profile and price history](screenshots/company.png)
+
+Comparison:
+
+![Comparison of fictional companies](screenshots/compare.png)
+
 ## Run
 
 Open `index.html` in a browser. No registration, API key, server, build step or internet connection is required. Search by company name or ticker, select companies with Compare, then open the comparison page. Click a selected ticker to remove it. Select a company name to see its profile and sample price graph.
