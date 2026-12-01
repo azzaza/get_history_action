@@ -132,3 +132,18 @@ body.black .right_men{
     background-color: black;
 }
 
+.demo-notice {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 52px 10px 12px;
+    background: #fff3c4;
+    color: #473600;
+    font: 14px/1.4 Arial, sans-serif;
+    text-align: center;
+}
+body.search-page .demo-notice { margin-top: 40px; }
+body.search-page .compare_cont { margin-top: 10px; }
+#history-chart svg { display: block; width: 100%; height: auto; }
+.compare_symbol { cursor: pointer; }
+
+.demo-examples { text-align: center; margin: 4px 12px 12px; }
