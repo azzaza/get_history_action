@@ -284,3 +284,10 @@ z-index: 2;
 }
 
 
+@media (max-width: 600px) {
+    .company_cont { flex-wrap: wrap; gap: 6px; padding: 5px; }
+    .company_cont .name_comp { flex: 1 1 180px; justify-content: flex-start; margin: 0; }
+    .company_cont a { position: static; width: auto; }
+    .company_cont .symbol_pers { position: static; margin-left: 56px; }
+    .company_cont .info { position: static; margin-left: auto; }
+}
