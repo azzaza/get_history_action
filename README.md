@@ -2,6 +2,10 @@
 
 A browser demo for searching and comparing fictional companies. All names, prices, percentage changes and price histories are invented and are not market data. The values do not update.
 
+## Background
+
+The original project retrieved company profiles and historical prices from a stock-exchange API used by a full-stack course. During a review in December 2026, that service returned HTTP 503 and browser requests also encountered a CORS error. To keep the project usable as a portfolio demo, its API calls were replaced with local fictional data. The demo does not retrieve or update real stock prices.
+
 ## Screenshots
 
 Search:
