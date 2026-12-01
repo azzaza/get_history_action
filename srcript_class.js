@@ -7,17 +7,26 @@ class HistoryDemo {
         this.ans = document.querySelector('.ans');
         this.results = document.querySelector('.global_ans');
         this.limit = document.querySelector('.imput_compare');
-        this.limit.value = get_input_compare();
-        this.input.addEventListener('input', () => this.search(this.ans));
+        this.setLimit(get_input_compare());
+        this.input.addEventListener('input', () => {
+            this.results.innerHTML = '';
+            this.search(this.ans);
+        });
         document.querySelector('.search').addEventListener('click', () => { this.search(this.results); this.ans.innerHTML=''; });
         this.input.addEventListener('keydown', event => { if (event.key === 'Enter') { this.search(this.results); this.ans.innerHTML=''; } });
-        this.limit.addEventListener('change', () => { this.limit.value = Math.max(2, Math.min(99, Number(this.limit.value) || 4,)); set_input_compare(this.limit.value); });
+        this.limit.addEventListener('change', () => this.setLimit(this.limit.value));
         document.querySelector('button.compare').addEventListener('click', () => {
             if (!this.selected.length) { this.results.textContent = 'Select companies to compare.'; return; }
             window.open(`compare.html?companys=${encodeURIComponent(this.selected.join(','))}`, '_blank');
         });
         this.renderSelected();
         this.curent_inf_cont.innerHTML = DEMO_COMPANIES.map(c => `<div class="symbol_pers_slider"><p>${c.symbol}</p><p class="persentage"> (${c.change.toFixed(2)}%)</p></div>`).join('');
+    }
+    setLimit(value) {
+        const requested = Number(value);
+        const valid = Number.isFinite(requested) && requested > 0 ? Math.floor(requested) : 4;
+        this.limit.value = Math.max(2, this.selected.length, Math.min(99, valid));
+        set_input_compare(this.limit.value);
     }
     search(container) {
         const query = this.input.value.trim().toLowerCase();
